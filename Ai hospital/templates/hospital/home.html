@@ -1,0 +1,53 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<h1></i> AI Hospital Management System</h1>
+
+<div style="text-align: center; padding: 20px;">
+    <p style="font-size: 18px; color: #666; margin-bottom: 30px;">
+        Welcome to the future of healthcare management with AI-powered symptom checking
+    </p>
+    
+    <div class="card-container">
+        <div class="card">
+            <i class="fa-solid fa-circle-user"></i>
+            <h4> Admin</h4>
+            <p>Manage hospital operations and staff</p>
+          <button class="card-button" ><a href="{% url 'admin_register' %}" style="color: white; text-decoration: underline;">Register</a></button>
+        </div>
+        
+        <div class="card">
+            <i class="fa-solid fa-stethoscope"></i><h4> Doctor</h4>
+            <p>Access patient records and appointments</p>
+           <button class="card-button" > <a href="{% url 'doctor_register' %}" style="color: white; text-decoration: underline;">Register</a></button>
+        </div>
+        
+        <div class="card">
+            <i class="fa-solid fa-user-injured"></i>
+            <h4> Patient</h4>
+            <p>Book appointments and check symptoms</p>
+            <button class="card-button" ><a href="{% url 'patient_register' %}" style="color: white; text-decoration: underline;">Register</a></button>
+        </div>
+        
+        <div class="card" style="background: white; color: rgb(255, 255, 255);">
+            <i class="fa-solid fa-robot"></i>
+            <h4> AI Checker</h4>
+            <p>AI-powered symptom analysis</p><br>
+            <button class="card-button" ><a href="{% url 'ai_checker' %}" style="color: white; margin-top: 50px; text-decoration: underline;">Try Now</a></button>
+        </div>
+    </div>
+    
+    
+      <footer class="contact-footer">
+    <div class="contact-container">
+        <h3>Need Help? Contact Us</h3>
+        <p><i class="fas fa-phone"></i> +91 23456789</p>
+        <p><i class="fas fa-envelope"></i> support@hospital.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Bhubaneswar, India</p>
+    </div>
+
+    <div class="copyright">
+        © 2026 Hospital Management System | All Rights Reserved
+    </div>
+</footer>
+{% endblock %}

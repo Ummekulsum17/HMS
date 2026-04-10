@@ -1,0 +1,50 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<div class="ai-checker-container">
+    <div class="header-section">
+        <h2> AI Symptom Checker</h2>
+        <p class="subtitle">Describe your symptoms and get AI-powered disease prediction and medicine recommendations</p>
+    </div>
+
+    <div class="info-banner">
+        <div class="info-icon">ℹ️</div>
+        <div class="info-text">
+            <strong>How it works:</strong> Our AI analyzes your symptoms and matches them with known diseases
+            to provide possible conditions and suggestions.
+        </div>
+    </div>
+
+    <form method="POST" style="margin-top: 20px;">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_symptoms">Enter your symptoms</label>
+            <textarea id="id_symptoms" name="symptoms" placeholder="e.g., cough, fever, headache" required></textarea>
+        </div>
+        <div class="btn-container">
+            <button type="submit">Analyze</button>
+        </div>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>Possible Disease: {{ result.disease }}</h3>
+        <p><strong>Confidence:</strong> {{ result.confidence }}%</p>
+        <p><strong>Department:</strong> {{ result.department }}</p>
+        <p><strong>Severity:</strong> {{ result.severity }}</p>
+        <h4>Medicine Recommendations</h4>
+        <ul>
+            {% for item in result.medicine %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        <h4>Precautions</h4>
+        <ul>
+            {% for item in result.precautions %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 20px;">
+    <div style="padding: 20px; border: 1px solid #ccc; border-radius: 10px; background: #f9f9f9;">
+        <h3>Total Doctors</h3>
+        <p style="font-size: 2rem; font-weight: bold;">{{ total_doctors }}</p>
+    </div>
+    <div style="padding: 20px; border: 1px solid #ccc; border-radius: 10px; background: #f9f9f9;">
+        <h3>Total Patients</h3>
+        <p style="font-size: 2rem; font-weight: bold;">{{ total_patients }}</p>
+    </div>
+    <div style="padding: 20px; border: 1px solid #ccc; border-radius: 10px; background: #f9f9f9;">
+        <h3>Available Doctors</h3>
+        <p style="font-size: 2rem; font-weight: bold;">{{ available_doctors }}</p>
+    </div>
+</div>
+{% endblock %}

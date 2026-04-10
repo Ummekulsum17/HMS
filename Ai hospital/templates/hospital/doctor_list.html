@@ -1,0 +1,39 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<h2>Doctor List</h2>
+<table style="width:100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background: #f0f0f0;">
+            <th style="border: 1px solid #ccc; padding: 8px;">Username</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Name</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Email</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Specialization</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Available</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doctor in doctors %}
+        <tr>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ doctor.user.username }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ doctor.user.first_name }} {{ doctor.user.last_name }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ doctor.user.email }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ doctor.specialization }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ doctor.is_available|yesno:"Yes,No" }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+                {% if request.user.is_staff %}
+                    <a class="btn" href="{% url 'doctor_toggle_availability' doctor.id %}" style="background:#007bff;">Toggle</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="border: 1px solid #ccc; padding: 8px; text-align: center;">No doctors registered.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

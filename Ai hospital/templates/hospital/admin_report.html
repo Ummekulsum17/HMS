@@ -1,0 +1,56 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<h2>Admin Report</h2>
+<p>Total Doctors: <strong>{{ total_doctors }}</strong></p>
+<p>Total Patients: <strong>{{ total_patients }}</strong></p>
+<p>Available Doctors: <strong>{{ available_doctors }}</strong></p>
+
+<h3>Doctor Details</h3>
+<table style="width:100%; border-collapse: collapse; margin-bottom: 20px;">
+  <thead>
+    <tr style="background: #f0f0f0;">
+      <th style="padding:8px; border:1px solid #ccc;">Username</th>
+      <th style="padding:8px; border:1px solid #ccc;">Name</th>
+      <th style="padding:8px; border:1px solid #ccc;">Email</th>
+      <th style="padding:8px; border:1px solid #ccc;">Specialization</th>
+      <th style="padding:8px; border:1px solid #ccc;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for doctor in doctors %}
+      <tr>
+        <td style="padding:8px; border:1px solid #ccc;">{{ doctor.user.username }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ doctor.user.first_name }} {{ doctor.user.last_name }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ doctor.user.email }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ doctor.specialization }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ doctor.is_available|yesno:"Available,Offline" }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Patient Details</h3>
+<table style="width:100%; border-collapse: collapse;">
+  <thead>
+    <tr style="background: #f0f0f0;">
+      <th style="padding:8px; border:1px solid #ccc;">Username</th>
+      <th style="padding:8px; border:1px solid #ccc;">Name</th>
+      <th style="padding:8px; border:1px solid #ccc;">Email</th>
+      <th style="padding:8px; border:1px solid #ccc;">Age</th>
+      <th style="padding:8px; border:1px solid #ccc;">Blood Group</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for patient in patients %}
+      <tr>
+        <td style="padding:8px; border:1px solid #ccc;">{{ patient.user.username }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ patient.user.first_name }} {{ patient.user.last_name }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ patient.user.email }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ patient.age }}</td>
+        <td style="padding:8px; border:1px solid #ccc;">{{ patient.blood_group }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
